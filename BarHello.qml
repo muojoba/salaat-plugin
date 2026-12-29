@@ -17,6 +17,7 @@ BarFace {
     property int method: Number(plugin.setting("calculation_method", 3))
     property int school: Number(plugin.setting("school", 0))
     property var timings: ({})
+    property string hijriDateText: ""
     property string statusText: plugin.t("loading", "Loading prayer times…")
     property string nextPrayerText: ""
     property string lastRequestKey: ""
@@ -34,6 +35,17 @@ BarFace {
         const day = String(now.getDate()).padStart(2, "0")
         const month = String(now.getMonth() + 1).padStart(2, "0")
         return `${day}-${month}-${now.getFullYear()}`
+    }
+
+    function formatHijriDate(hijriDate) {
+        if (!hijriDate || !hijriDate.day || !hijriDate.month
+                || !hijriDate.month.en || !hijriDate.year)
+            return ""
+
+        return plugin.t("hijri_date_format", "{day} {month} {year} AH")
+                .replace("{day}", hijriDate.day)
+                .replace("{month}", hijriDate.month.en)
+                .replace("{year}", hijriDate.year)
     }
 
     function updateNextPrayer() {
@@ -77,6 +89,7 @@ BarFace {
 
     function refresh(force) {
         const currentRequestId = ++requestId
+        hijriDateText = ""
         if (!validLocation()) {
             timings = ({})
             statusText = plugin.t("invalid_location", "Enter valid coordinates in plugin settings.")
@@ -96,6 +109,7 @@ BarFace {
                 const cached = JSON.parse(cachedText)
                 if (cached.key === key && cached.timings) {
                     timings = cached.timings
+                    hijriDateText = String(cached.hijriDate || "")
                     updateNextPrayer()
                     statusText = plugin.t("updating_saved", "Updating saved prayer times…")
                     hasCache = true
@@ -158,9 +172,14 @@ BarFace {
             }
 
             timings = result
+            hijriDateText = formatHijriDate(json.data.date && json.data.date.hijri)
             statusText = json.data.date ? json.data.date.readable : ""
             updateNextPrayer()
-            plugin.setSetting("prayer_cache", JSON.stringify({ key: key, timings: result }))
+            plugin.setSetting("prayer_cache", JSON.stringify({
+                key: key,
+                timings: result,
+                hijriDate: hijriDateText
+            }))
         })
     }
 
@@ -190,8 +209,14 @@ BarFace {
     }
 
     PluginButton {
-        text: root.nextPrayerText || root.statusText
-        // onClicked: prayerMenu.open()
+        text: hoverHandler.hovered
+                ? "🌙 " + (root.hijriDateText
+                        || plugin.t("hijri_date_unavailable", "Hijri date unavailable"))
+                : "🌙 " + (root.nextPrayerText || root.statusText)
+
+        HoverHandler {
+            id: hoverHandler
+        }
 
         Menu {
             id: prayerMenu

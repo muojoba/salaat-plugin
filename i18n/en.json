@@ -3,6 +3,8 @@
   "description": "Islamic prayer times ",
   "bar_title": "Prayer times",
   "next_prayer_format": "Next: {prayer} {time}",
+  "hijri_date_format": "{day} {month} {year} AH",
+  "hijri_date_unavailable": "Hijri date unavailable",
   "latitude": "Latitude",
   "latitude_desc": "Latitude in decimal degrees (-90 to 90). The default is Abuja, Nigeria.",
   "longitude": "Longitude",
