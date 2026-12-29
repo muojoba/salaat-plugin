@@ -3,6 +3,7 @@
   "id": "muojoba.prayer-times",
   "name": "Prayer Times",
   "version": "1.0.2",
+  "authors": "muojoba",
   "description": "Islamic prayer times your configured location",
   "api": 1,
   "i18n": "i18n",
