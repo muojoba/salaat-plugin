@@ -5,7 +5,7 @@ The bar button shows the next upcoming prayer and its time; open it to see the f
 
 ## Configure
 
-Open **Settings → Plugins**, select Salaat Times, and set your latitude and longitude in decimal degrees. The defaults point to Abuja, Nigeria. Choose the calculation method and Asr juristic school used in your area.
+Open **Settings → Plugins**, select Salaat Times, and your prayer times are determined by your location.
 
 ## Data and privacy
 
