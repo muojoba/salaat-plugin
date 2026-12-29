@@ -1,6 +1,6 @@
 # Salaat Times
 
-A Serpantinum bar plugin that displays Fajr, Dhuhr, Asr, Maghrib, and Isha prayer times from the AlAdhan API.
+A Serpantinum bar plugin that displays prayer times from the Al-Adhan API.
 The bar button shows the next upcoming prayer and its time; open it to see the full daily schedule.
 
 ## Configure
