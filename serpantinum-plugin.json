@@ -9,7 +9,7 @@
   "permissions": ["network"],
   "contributes": {
     "barModules": [
-      { "id": "salat", "name": "Prayer Times", "icon": "", "face": "BarHello.qml" }
+      { "id": "salat", "name": "Prayer Times", "icon": "🌙", "face": "BarHello.qml" }
     ]
   }
 }
