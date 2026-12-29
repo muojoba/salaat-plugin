@@ -1,6 +1,6 @@
 {
-  "name": "Salaat Times",
-  "description": "Prayer times from AlAdhan",
+  "name": "Prayer Times",
+  "description": "Islamic prayer times ",
   "bar_title": "Prayer times",
   "next_prayer_format": "Next: {prayer} {time}",
   "latitude": "Latitude",

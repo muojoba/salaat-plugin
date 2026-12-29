@@ -191,7 +191,7 @@ BarFace {
 
     PluginButton {
         text: root.nextPrayerText || root.statusText
-        onClicked: prayerMenu.open()
+        // onClicked: prayerMenu.open()
 
         Menu {
             id: prayerMenu
@@ -201,16 +201,16 @@ BarFace {
                 enabled: false
             }
 
-            Repeater {
-                model: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+            // Repeater {
+            //     model: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
 
-                MenuItem {
-                    required property string modelData
-                    text: plugin.t(modelData.toLowerCase(), modelData)
-                            + "  " + (root.timings[modelData] || "--:--")
-                    enabled: false
-                }
-            }
+            //     MenuItem {
+            //         required property string modelData
+            //         text: plugin.t(modelData.toLowerCase(), modelData)
+            //                 + "  " + (root.timings[modelData] || "--:--")
+            //         enabled: false
+            //     }
+            // }
         }
     }
 }
