@@ -1,20 +1,20 @@
-# Salaat Times
+# Prayer times
 
 A Serpantinum bar plugin that displays prayer times from the Al-Adhan API.
-The bar button shows the next upcoming prayer and its time; open it to see the full daily schedule.
+The bar shows the next upcoming prayer and its time. Hover over it to see the Hijri date for the configured location.
 
 ---
 
 ## Install
 
 ```sh
-serpantinum plugin install muojoba/prayer-times
-serpantinum plugin install muojoba/prayer-times@v1.0.2
+serpantinum plugin install muojoba/salaat-plugin
+serpantinum plugin install muojoba/salaat-plugin@v1.0.3
 ```
 
 ## Configure
 
-Open **Settings → Plugins**, select Salaat Times, and your prayer times are determined by your location.
+Open **Settings → Plugins**, select Prayer times, and set your latitude, longitude, calculation method, and Asr school. The default coordinates are for Abuja, Nigeria.
 
 ## Data and privacy
 
@@ -30,4 +30,4 @@ serpantinum plugin link .
 serpantinum plugin validate .
 ```
 
-The plugin refreshes at startup, when settings change, and hourly.
+The plugin refreshes when a non-preview bar module first loads, when settings change, and hourly. The shared `PluginMain` performs requests once for all bar instances.
