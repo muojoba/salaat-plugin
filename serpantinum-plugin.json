@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "muojoba.hello",
+  "name": "Salat",
+  "version": "0.1.0",
+  "description": "Prayer times from AlAdhan using your configured location",
+  "api": 1,
+  "i18n": "i18n",
+  "permissions": ["network"],
+  "contributes": {
+    "barModules": [
+      { "id": "salat", "name": "Prayer Times", "icon": "", "face": "BarHello.qml" }
+    ]
+  }
+}
